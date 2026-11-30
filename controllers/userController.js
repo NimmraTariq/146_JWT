@@ -1,5 +1,7 @@
 const bcrypt = require('bcrypt');
+const jwt = require('jsonwebtoken');
 const { UniqueConstraintError, ValidationError } = require('sequelize');
+const getJwtConfig = require('../config/jwt');
 const { User } = require('../models');
 
 async function register(req, res, next) {
@@ -40,4 +42,32 @@ async function register(req, res, next) {
   }
 }
 
-module.exports = { register };
+async function login(req, res, next) {
+  const { email, password } = req.body;
+
+  if (typeof email !== 'string' || typeof password !== 'string' || !email.trim() || !password) {
+    return res.status(400).json({ message: 'Email dan password wajib diisi.' });
+  }
+
+  try {
+    const user = await User.findOne({
+      where: { email: email.trim().toLowerCase() }
+    });
+
+    if (!user || !(await bcrypt.compare(password, user.passwordHash))) {
+      return res.status(401).json({ message: 'Email atau password salah.' });
+    }
+
+    const { secret, expiresIn } = getJwtConfig();
+    const token = jwt.sign({ userId: user.id }, secret, { expiresIn });
+
+    return res.status(200).json({
+      message: 'Login berhasil.',
+      token
+    });
+  } catch (error) {
+    return next(error);
+  }
+}
+
+module.exports = { register, login };
