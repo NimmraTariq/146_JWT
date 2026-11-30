@@ -5,7 +5,7 @@ const getJwtConfig = require('../config/jwt');
 const { User } = require('../models');
 
 async function register(req, res, next) {
-  const { email, password } = req.body;
+  const { email, password } = req.body || {};
 
   if (typeof email !== 'string' || typeof password !== 'string' || !email.trim() || !password) {
     return res.status(400).json({ message: 'Email dan password wajib diisi.' });
@@ -43,7 +43,7 @@ async function register(req, res, next) {
 }
 
 async function login(req, res, next) {
-  const { email, password } = req.body;
+  const { email, password } = req.body || {};
 
   if (typeof email !== 'string' || typeof password !== 'string' || !email.trim() || !password) {
     return res.status(400).json({ message: 'Email dan password wajib diisi.' });
