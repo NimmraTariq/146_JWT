@@ -98,28 +98,28 @@ Add each screenshot under `screenshots/` using the matching filename below.
 
 ### 1. Register (`POST /api/register`)
 
-![Register endpoint screenshot](screenshots/01-register.png)
+<img width="1440" height="900" alt="1 · POST api register@1x" src="https://github.com/user-attachments/assets/3dd55994-70ef-4719-ac04-d71067237aca" />
 
 ### 2. Login (`POST /api/login`)
 
-![Login endpoint screenshot](screenshots/02-login.png)
+<img width="1440" height="900" alt="2 · POST api login@1x" src="https://github.com/user-attachments/assets/50cbee4d-3a09-4597-9805-cd904f3f1ee3" />
 
 ### 3. Create Komik (`POST /api/komik`)
 
-![Create comic endpoint screenshot](screenshots/03-create-komik.png)
+<img width="1440" height="900" alt="3 · POST api komik@1x" src="https://github.com/user-attachments/assets/2c5fefe6-6908-413e-8ebe-a0846b3ea935" />
 
 ### 4. Get All Komik (`GET /api/komik`)
 
-![Get all comics endpoint screenshot](screenshots/04-get-all-komik.png)
+<img width="1440" height="900" alt="4 · GET api komik@1x" src="https://github.com/user-attachments/assets/5456009e-85d8-49b7-8f87-ae9aaaf59cf0" />
 
 ### 5. Get Komik by ID (`GET /api/komik/:id`)
 
-![Get comic by ID endpoint screenshot](screenshots/05-get-komik-by-id.png)
+<img width="1440" height="900" alt="5 · GET api komik 7@1x" src="https://github.com/user-attachments/assets/e8773f49-97ae-4dfe-a828-629c6a5faf79" />
 
 ### 6. Update Komik (`PUT /api/komik/:id`)
 
-![Update comic endpoint screenshot](screenshots/06-update-komik.png)
+<img width="1440" height="900" alt="6 · PUT api komik 7@1x" src="https://github.com/user-attachments/assets/65eaccb5-3b3a-4363-a1d5-4a786be44ad6" />
 
 ### 7. Delete Komik (`DELETE /api/komik/:id`)
 
-![Delete comic endpoint screenshot](screenshots/07-delete-komik.png)
+<img width="1440" height="900" alt="7 · DELETE api komik 7@1x" src="https://github.com/user-attachments/assets/cc934657-4f80-4f93-9290-a469e3e90c98" />
