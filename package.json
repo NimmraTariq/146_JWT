@@ -1,14 +1,16 @@
 {
-  "name": "0146_jwt",
+  "name": "jwt-comic-api",
   "version": "1.0.0",
-  "description": "",
+  "description": "JWT-authenticated comic API built with Express and PostgreSQL",
   "main": "index.js",
   "scripts": {
     "test": "node --test",
     "start": "node index.js",
     "dev": "nodemon index.js",
     "db:migrate": "sequelize-cli db:migrate",
-    "db:undo": "sequelize-cli db:migrate:undo"
+    "db:undo": "sequelize-cli db:migrate:undo",
+    "prestart": "npm run db:migrate",
+    "predev": "npm run db:migrate"
   },
   "keywords": [],
   "author": "",
