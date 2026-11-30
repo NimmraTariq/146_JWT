@@ -23,6 +23,8 @@ const Komik = sequelize.define('Komik', {
       notEmpty: true
     }
   }
+}, {
+  tableName: 'comics'
 });
 
 module.exports = Komik;
