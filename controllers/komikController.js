@@ -1,4 +1,5 @@
 const { Komik } = require('../models');
+const getKomikInput = require('../utils/komikInput');
 
 async function getAll(req, res, next) {
   try {
@@ -29,4 +30,21 @@ async function getById(req, res, next) {
   }
 }
 
-module.exports = { getAll, getById };
+async function create(req, res, next) {
+  const input = getKomikInput(req.body);
+
+  if (!input) {
+    return res.status(400).json({
+      message: 'Judul, deskripsi, dan pengarang wajib diisi.'
+    });
+  }
+
+  try {
+    const comic = await Komik.create(input);
+    return res.status(201).json(comic);
+  } catch (error) {
+    return next(error);
+  }
+}
+
+module.exports = { getAll, getById, create };
